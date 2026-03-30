@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | ප්‍රභාත් උදයකාන්ත</title>
+    
+    <!-- Google Fonts - Noto Sans Sinhala -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sinhala': ['"Noto Sans Sinhala"', 'sans-serif'],
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-red': '#8B0000',
+                        'brand-gold': '#DAA520',
+                        'brand-orange': '#FF8C00',
+                        'brand-crimson': '#DC143C',
+                        'sidebar': '#1a1a2e',
+                        'sidebar-hover': '#16213e',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Admin Dashboard Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+            background-color: #f5f7fa;
+            background-image: 
+                linear-gradient(rgba(200, 200, 200, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(200, 200, 200, 0.15) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: #1f2937;
+        }
+        
+        .font-sinhala {
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+        }
+        
+        .bg-gradient-brand {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 50%, #FF8C00 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 50%, #FF8C00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-link {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: #FF8C00;
+        }
+        
+        .sidebar-link.active {
+            background: rgba(139, 0, 0, 0.3);
+        }
+        
+        /* Card Styles */
+        .stat-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Table Styles */
+        .data-table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .data-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        
+        .data-table th,
+        .data-table td {
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .data-table tr:hover td {
+            background: #f8fafc;
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 50%, #FF8C00 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 0, 0, 0.3);
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #8B0000, #FF8C00);
+            border-radius: 3px;
+        }
+        
+        /* Tab Styles */
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 50%, #FF8C00 100%);
+            color: white;
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        /* Chart Placeholder */
+        .chart-container {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                background-size: 30px 30px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar fixed lg:static inset-y-0 left-0 z-50 w-64 text-white overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <!-- Logo -->
+            <div class="p-6 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-brand flex items-center justify-center">
+                        <i class="fas fa-landmark text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-sinhala font-bold text-sm">ප්‍රභාත් උදයකාන්ත</h1>
+                        <p class="text-xs text-gray-400">Admin Panel</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="p-4 space-y-1">
+                <a href="#dashboard" onclick="showSection('dashboard')" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-lg text-sm">
+                    <i class="fas fa-tachometer-alt w-5"></i>
+                    <span>Dashboard</span>
+                </a>
+                
+                <a href="#students" onclick="showSection('students')" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm">
+                    <i class="fas fa-users w-5"></i>
+                    <span>සිසුන් කළමනාකරණය</span>
+                </a>
+                
+                <a href="#lessons" onclick="showSection('lessons')" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm">
+                    <i class="fas fa-video w-5"></i>
+                    <span>පාඩම් කළමනාකරණය</span>
+                </a>
+                
+                <a href="#payments" onclick="showSection('payments')" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm">
+                    <i class="fas fa-credit-card w-5"></i>
+                    <span>ගෙවීම් තහවුරු කිරීම්</span>
+                </a>
+                
+                <a href="#results" onclick="showSection('results')" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm">
+                    <i class="fas fa-chart-bar w-5"></i>
+                    <span>ප්‍රතිඵල කළමනාකරණය</span>
+                </a>
+                
+                <a href="#settings" onclick="showSection('settings')" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg text-sm">
+                    <i class="fas fa-cog w-5"></i>
+                    <span>සැකසුම්</span>
+                </a>
+            </nav>
+            
+            <!-- User Profile -->
+            <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-brand flex items-center justify-center">
+                        <i class="fas fa-user-shield text-white"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium truncate">Admin User</p>
+                        <p class="text-xs text-gray-400 truncate">admin@prabhat.lk</p>
+                    </div>
+                    <a href="index.html" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+        
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <!-- Header -->
+            <header class="bg-white shadow-sm sticky top-0 z-30">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div class="flex items-center gap-4">
+                        <button onclick="toggleSidebar()" class="lg:hidden text-gray-600 hover:text-gray-900">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                        <h2 id="page-title" class="text-xl font-bold text-gray-800">Dashboard</h2>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <!-- Search -->
+                        <div class="hidden md:flex items-center bg-gray-100 rounded-full px-4 py-2">
+                            <i class="fas fa-search text-gray-400 mr-2"></i>
+                            <input type="text" placeholder="සොයන්න..." class="bg-transparent outline-none text-sm w-48">
+                        </div>
+                        
+                        <!-- Notifications -->
+                        <button class="relative p-2 text-gray-600 hover:text-gray-900">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute top-0 right-0 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                        </button>
+                        
+                        <!-- Quick Actions -->
+                        <button onclick="openModal('add-student-modal')" class="btn-primary text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+                            <i class="fas fa-plus"></i>
+                            <span class="hidden sm:inline">නව සිසුවා</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content Area -->
+            <div class="p-6">
+                
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="space-y-6">
+                    <!-- Stats Cards -->
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="stat-card bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm mb-1">මුළු සිසුන්</p>
+                                    <h3 class="text-3xl font-bold text-gray-800">10,247</h3>
+                                    <p class="text-green-500 text-sm mt-1">
+                                        <i class="fas fa-arrow-up"></i> +12% මාසික
+                                    </p>
+                                </div>
+                                <div class="w-14 h-14 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
+                                    <i class="fas fa-users text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm mb-1">සජීවී පාඩම්</p>
+                                    <h3 class="text-3xl font-bold text-gray-800">156</h3>
+                                    <p class="text-green-500 text-sm mt-1">
+                                        <i class="fas fa-arrow-up"></i> +5% මාසික
+                                    </p>
+                                </div>
+                                <div class="w-14 h-14 rounded-xl bg-purple-100 flex items-center justify-center text-purple-600">
+                                    <i class="fas fa-video text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm mb-1">මාසික ආදායම</p>
+                                    <h3 class="text-3xl font-bold text-gray-800">Rs. 485K</h3>
+                                    <p class="text-green-500 text-sm mt-1">
+                                        <i class="fas fa-arrow-up"></i> +8% මාසික
+                                    </p>
+                                </div>
+                                <div class="w-14 h-14 rounded-xl bg-green-100 flex items-center justify-center text-green-600">
+                                    <i class="fas fa-rupee-sign text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm mb-1">නව ලියාපදිංචි</p>
+                                    <h3 class="text-3xl font-bold text-gray-800">48</h3>
+                                    <p class="text-yellow-500 text-sm mt-1">
+                                        <i class="fas fa-clock"></i> අද
+                                    </p>
+                                </div>
+                                <div class="w-14 h-14 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600">
+                                    <i class="fas fa-user-plus text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts Row -->
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <!-- Enrollment Chart -->
+                        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="font-bold text-gray-800">ලියාපදිංචි ප්‍රවණතාව</h3>
+                                <select class="text-sm border border-gray-200 rounded-lg px-3 py-1 outline-none">
+                                    <option>මාස 6</option>
+                                    <option>මාස 3</option>
+                                    <option>වසර 1</option>
+                                </select>
+                            </div>
+                            <div class="chart-container rounded-lg h-64 flex items-end justify-between px-4 pb-4 gap-2">
+                                <div class="flex-1 bg-gradient-to-t from-brand-red to-brand-orange rounded-t-lg" style="height: 60%;"></div>
+                                <div class="flex-1 bg-gradient-to-t from-brand-red to-brand-orange rounded-t-lg" style="height: 75%;"></div>
+                                <div class="flex-1 bg-gradient-to-t from-brand-red to-brand-orange rounded-t-lg" style="height: 45%;"></div>
+                                <div class="flex-1 bg-gradient-to-t from-brand-red to-brand-orange rounded-t-lg" style="height: 80%;"></div>
+                                <div class="flex-1 bg-gradient-to-t from-brand-red to-brand-orange rounded-t-lg" style="height: 65%;"></div>
+                                <div class="flex-1 bg-gradient-to-t from-brand-red to-brand-orange rounded-t-lg" style="height: 90%;"></div>
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-500 mt-2">
+                                <span>ඔක්තෝබර්</span>
+                                <span>නොවැම්බර්</span>
+                                <span>දෙසැම්බර්</span>
+                                <span>ජනවාරි</span>
+                                <span>පෙබරවාරි</span>
+                                <span>මාර්තු</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Activity -->
+                        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="font-bold text-gray-800">නවතම ක්‍රියාකාරකම්</h3>
+                                <a href="#" class="text-brand-red text-sm hover:underline">සියලු බලන්න</a>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                                    <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-gray-800">නව සිසුවෙක් ලියාපදිංචි විය</p>
+                                        <p class="text-sm text-gray-500">කසුන් පෙරේරා - 11 ශ්‍රේණිය</p>
+                                    </div>
+                                    <span class="text-xs text-gray-400">5 මිනිත්තු</span>
+                                </div>
+                                
+                                <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                                        <i class="fas fa-credit-card"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-gray-800">ගෙවීමක් තහවුරු කරන ලදී</p>
+                                        <p class="text-sm text-gray-500">Rs. 2,500 - HNB බැංකුව</p>
+                                    </div>
+                                    <span class="text-xs text-gray-400">15 මිනිත්තු</span>
+                                </div>
+                                
+                                <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                                    <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+                                        <i class="fas fa-video"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-gray-800">නව පාඩමක් එකතු කරන ලදී</p>
+                                        <p class="text-sm text-gray-500">ලෝක ඉතිහාසය - පාඩම 12</p>
+                                    </div>
+                                    <span class="text-xs text-gray-400">1 පැය</span>
+                                </div>
+                                
+                                <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                                    <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-gray-800">විභාග ප්‍රතිඵලයක් ඇතුළත් කරන ලදී</p>
+                                        <p class="text-sm text-gray-500">O/L - A සාමාර්ථ 45</p>
+                                    </div>
+                                    <span class="text-xs text-gray-400">2 පැය</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="grid sm:grid-cols-3 gap-6">
+                        <button onclick="openModal('add-student-modal')" class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-all text-left group">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600 mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-user-plus text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-1">සිසුවෙක් එකතු කරන්න</h4>
+                            <p class="text-sm text-gray-500">නව සිසු ලියාපදිංචිය</p>
+                        </button>
+                        
+                        <button onclick="openModal('add-lesson-modal')" class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-all text-left group">
+                            <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center text-purple-600 mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-video text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-1">පාඩමක් එකතු කරන්න</h4>
+                            <p class="text-sm text-gray-500">නව වීඩියෝ පාඩමක් උඩුගත කරන්න</p>
+                        </button>
+                        
+                        <button onclick="showSection('payments')" class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-all text-left group">
+                            <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center text-green-600 mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-check-circle text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-1">ගෙවීම් තහවුරු කරන්න</h4>
+                            <p class="text-sm text-gray-500">පොරොත්තුවී ඇති ගෙවීම් 12</p>
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- Students Section -->
+                <section id="students-section" class="hidden space-y-6">
+                    <!-- Filters -->
+                    <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100 flex flex-wrap items-center gap-4">
+                        <div class="flex-1 min-w-[200px]">
+                            <div class="relative">
+                                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" placeholder="සිසුන් සොයන්න..." class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg outline-none focus:border-brand-red focus:ring-2 focus:ring-red-100">
+                            </div>
+                        </div>
+                        <select class="px-4 py-2 border border-gray-200 rounded-lg outline-none focus:border-brand-red">
+                            <option>සියලු ශ්‍රේණි</option>
+                            <option>6 ශ්‍රේණිය</option>
+                            <option>7 ශ්‍රේණිය</option>
+                            <option>8 ශ්‍රේණිය</option>
+                            <option>9 ශ්‍රේණිය</option>
+                            <option>10 ශ්‍රේණිය</option>
+                            <option>11 ශ්‍රේණිය</option>
+                        </select>
+                        <select class="px-4 py-2 border border-gray-200 rounded-lg outline-none focus:border-brand-red">
+                            <option>සියලු තත්ත්වයන්</option>
+                            <option>සක්‍රීය</option>
+                            <option>අක්‍රීය</option>
+                        </select>
+                        <button class="btn-primary text-white px-4 py-2 rounded-lg">
+                            <i class="fas fa-filter mr-2"></i>පෙරහන්
+                        </button>
+                    </div>
+                    
+                    <!-- Students Table -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="data-table w-full">
+                                <thead>
+                                    <tr>
+                                        <th class="px-6 py-4 text-left">සිසු ID</th>
+                                        <th class="px-6 py-4 text-left">නම</th>
+                                        <th class="px-6 py-4 text-left">දුරකථන</th>
+                                        <th class="px-6 py-4 text-left">ශ්‍රේණිය</th>
+                                        <th class="px-6 py-4 text-left">ලියාපදිංචි දිනය</th>
+                                        <th class="px-6 py-4 text-left">තත්ත්වය</th>
+                                        <th class="px-6 py-4 text-left">ක්‍රියා</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="px-6 py-4 font-mono text-sm">STU001</td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-gradient-brand flex items-center justify-center text-white text-xs">
+                                                    KP
+                                                </div>
+                                                <span class="font-medium">කසුන් පෙරේරා</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm">077 123 4567</td>
+                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">11 ශ්‍රේණිය</span></td>
+                                        <td class="px-6 py-4 text-sm">2026-03-28</td>
+                                        <td class="px-6 py-4"><span class="status-badge status-active">සක්‍රීය</span></td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-2"><i class="fas fa-edit"></i></button>
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 font-mono text-sm">STU002</td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-gradient-brand flex items-center justify-center text-white text-xs">
+                                                    NS
+                                                </div>
+                                                <span class="font-medium">නිමේෂි සිල්වා</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm">076 234 5678</td>
+                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">10 ශ්‍රේණිය</span></td>
+                                        <td class="px-6 py-4 text-sm">2026-03-27</td>
+                                        <td class="px-6 py-4"><span class="status-badge status-active">සක්‍රීය</span></td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-2"><i class="fas fa-edit"></i></button>
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 font-mono text-sm">STU003</td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-gradient-brand flex items-center justify-center text-white text-xs">
+                                                    AM
+                                                </div>
+                                                <span class="font-medium">අමල් ජයසිංහ</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm">075 345 6789</td>
+                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">9 ශ්‍රේණිය</span></td>
+                                        <td class="px-6 py-4 text-sm">2026-03-26</td>
+                                        <td class="px-6 py-4"><span class="status-badge status-pending">පොරොත්තුවිල්ල</span></td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-2"><i class="fas fa-edit"></i></button>
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 font-mono text-sm">STU004</td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-gradient-brand flex items-center justify-center text-white text-xs">
+                                                    SK
+                                                </div>
+                                                <span class="font-medium">සඳමාලි කරුණාරත්න</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm">078 456 7890</td>
+                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">8 ශ්‍රේණිය</span></td>
+                                        <td class="px-6 py-4 text-sm">2026-03-25</td>
+                                        <td class="px-6 py-4"><span class="status-badge status-active">සක්‍රීය</span></td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-2"><i class="fas fa-edit"></i></button>
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 font-mono text-sm">STU005</td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-gradient-brand flex items-center justify-center text-white text-xs">
+                                                    RD
+                                                </div>
+                                                <span class="font-medium">රවින්ද්‍ර ද සිල්වා</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm">071 567 8901</td>
+                                        <td class="px-6 py-4"><span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">7 ශ්‍රේණිය</span></td>
+                                        <td class="px-6 py-4 text-sm">2026-03-24</td>
+                                        <td class="px-6 py-4"><span class="status-badge status-inactive">අක්‍රීය</span></td>
+                                        <td class="px-6 py-4">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-2"><i class="fas fa-edit"></i></button>
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div class="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
+                            <p class="text-sm text-gray-500">1-5 of 10,247 සිසුන්</p>
+                            <div class="flex gap-2">
+                                <button class="px-3 py-1 border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-50" disabled>
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="px-3 py-1 bg-brand-red text-white rounded-lg">1</button>
+                                <button class="px-3 py-1 border border-gray-200 rounded-lg hover:bg-gray-50">2</button>
+                                <button class="px-3 py-1 border border-gray-200 rounded-lg hover:bg-gray-50">3</button>
+                                <button class="px-3 py-1 border border-gray-200 rounded-lg hover:bg-gray-50">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Lessons Section -->
+                <section id="lessons-section" class="hidden space-y-6">
+                    <!-- Action Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex gap-2">
+                            <button onclick="openModal('add-lesson-modal')" class="btn-primary text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                                <i class="fas fa-plus"></i>නව පාඩම
+                            </button>
+                            <button class="bg-white border border-gray-200 text-gray-700 px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-gray-50">
+                                <i class="fas fa-folder"></i>කාණ්ඩය
+                            </button>
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="relative">
+                                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" placeholder="පාඩම් සොයන්න..." class="pl-10 pr-4 py-2 border border-gray-200 rounded-lg outline-none focus:border-brand-red">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lessons Grid -->
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden group">
+                            <div class="relative aspect-video bg-gradient-to-br from-red-900 to-red-700">
+                                <img src="https://images.unsplash.com/photo-1599930113854-d6d7fd521f10?w=400&h=225&fit=crop" alt="Lesson" class="w-full h-full object-cover opacity-60">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <button class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center text-brand-red shadow-lg group-hover:scale-110 transition-transform">
+                                        <i class="fas fa-play text-lg ml-1"></i>
+                                    </button>
+                                </div>
+                                <div class="absolute top-3 right-3">
+                                    <span class="px-2 py-1 bg-green-500 text-white text-xs rounded-full">සජීවී</span>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="px-2 py-0.5 bg-red-100 text-brand-red text-xs rounded">11 ශ්‍රේණිය</span>
+                                    <span class="text-gray-400 text-xs">45 මිනිත්තු</span>
+                                </div>
+                                <h4 class="font-sinhala font-bold text-gray-800 mb-1">ලංකා ඉතිහාසය - පාඩම 1</h4>
+                                <p class="text-gray-500 text-sm mb-3">පුරාණ ශ්‍රී ලංකාවේ ඉතිහාසය</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-500"><i class="fas fa-eye mr-1"></i> 2.5K</span>
+                                    <div class="flex gap-2">
+                                        <button class="text-blue-600 hover:text-blue-800"><i class="fas fa-edit"></i></button>
+                                        <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden group">
+                            <div class="relative aspect-video bg-gradient-to-br from-orange-600 to-yellow-600">
+                                <img src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=400&h=225&fit=crop" alt="Lesson" class="w-full h-full object-cover opacity-60">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <button class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center text-brand-red shadow-lg group-hover:scale-110 transition-transform">
+                                        <i class="fas fa-play text-lg ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="px-2 py-0.5 bg-orange-100 text-orange-600 text-xs rounded">10 ශ්‍රේණිය</span>
+                                    <span class="text-gray-400 text-xs">60 මිනිත්තු</span>
+                                </div>
+                                <h4 class="font-sinhala font-bold text-gray-800 mb-1">ලෝක ඉතිහාසය - පාඩම 5</h4>
+                                <p class="text-gray-500 text-sm mb-3">නවෝදය සහ ප්‍රබෝධය</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-500"><i class="fas fa-eye mr-1"></i> 1.8K</span>
+                                    <div class="flex gap-2">
+                                        <button class="text-blue-600 hover:text-blue-800"><i class="fas fa-edit"></i></button>
+                                        <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden group">
+                            <div class="relative aspect-video bg-gradient-to-br from-yellow-700 to-yellow-500">
+                                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400&h=225&fit=crop" alt="Lesson" class="w-full h-full object-cover opacity-60">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <button class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center text-brand-red shadow-lg group-hover:scale-110 transition-transform">
+                                        <i class="fas fa-play text-lg ml-1"></i>
+                                    </button>
+                                </div>
+                                <div class="absolute top-3 right-3">
+                                    <span class="px-2 py-1 bg-yellow-500 text-white text-xs rounded-full">ජනප්‍රිය</span>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 text-xs rounded">සංශෝධන</span>
+                                    <span class="text-gray-400 text-xs">90 මිනිත්තු</span>
+                                </div>
+                                <h4 class="font-sinhala font-bold text-gray-800 mb-1">විභාග සංශෝධන - කොටස 1</h4>
+                                <p class="text-gray-500 text-sm mb-3">පසුගිය ප්‍රශ්න සාකච්ඡා</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-500"><i class="fas fa-eye mr-1"></i> 3.2K</span>
+                                    <div class="flex gap-2">
+                                        <button class="text-blue-600 hover:text-blue-800"><i class="fas fa-edit"></i></button>
+                                        <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Payments Section -->
+                <section id="payments-section" class="hidden space-y-6">
+                    <!-- Summary Cards -->
+                    <div class="grid sm:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">මාසික ආදායම</p>
+                                    <h3 class="text-2xl font-bold text-gray-800">Rs. 485,000</h3>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center text-green-600">
+                                    <i class="fas fa-rupee-sign text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">පොරොත්තු ගෙවීම්</p>
+                                    <h3 class="text-2xl font-bold text-gray-800">Rs. 125,000</h3>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl bg-yellow-100 flex items-center justify-center text-yellow-600">
+                                    <i class="fas fa-clock text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">අද ගෙවීම්</p>
+                                    <h3 class="text-2xl font-bold text-gray-800">Rs. 45,000</h3>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
+                                    <i class="fas fa-check-circle text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pending Payments Table -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+                            <h3 class="font-bold text-gray-800">පොරොත්තු ගෙවීම්</h3>
+                            <button class="text-brand-red text-sm hover:underline">සියලු බලන්න</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="data-table w-full">
+                                <thead>
+                                    <tr>
+                                        <th class="px-6 py-4 text-left">ගෙවීම් ID</th>
+                                        <th class="px-6 py-4 text-left">සිසු නම</th>
+                                        <th class="px-6 py-4 text-left">මුදල</th>
+                                        <th class="px-6 py-4 text-left">බැංකුව</th>
+                                        <th class="px-6 py-4 text-left">දිනය</th>
+                                        <th class="px-6 py-4 text-left">ක්‍රියා</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="px-6 py-4 font-mono text-sm">PAY001</td>
+                                        <td class="px-6 py-4 font-medium">කසුන් පෙරේරා</td>
+                                        <td class="px-6 py-4 font-bold text-gray-800">Rs. 2,500</td>
+                                        <td class="px-6 py-4"><span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">HNB</span></td>
+                                        <td class="px-6 py-4 text-sm">2026-03-28</td>
+                                        <td class="px-6 py-4">
+                                            <button onclick="confirmPayment(this)" class="bg-green-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-green-600 transition-colors">
+                                                <i class="fas fa-check mr-1"></i>තහවුරු කරන්න
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 font-mono text-sm">PAY002</td>
+                                        <td class="px-6 py-4 font-medium">නිමේෂි සිල්වා</td>
+                                        <td class="px-6 py-4 font-bold text-gray-800">Rs. 5,000</td>
+                                        <td class="px-6 py-4"><span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs">People's</span></td>
+                                        <td class="px-6 py-4 text-sm">2026-03-28</td>
+                                        <td class="px-6 py-4">
+                                            <button onclick="confirmPayment(this)" class="bg-green-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-green-600 transition-colors">
+                                                <i class="fas fa-check mr-1"></i>තහවුරු කරන්න
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 font-mono text-sm">PAY003</td>
+                                        <td class="px-6 py-4 font-medium">අමල් ජයසිංහ</td>
+                                        <td class="px-6 py-4 font-bold text-gray-800">Rs. 1,500</td>
+                                        <td class="px-6 py-4"><span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">HNB</span></td>
+                                        <td class="px-6 py-4 text-sm">2026-03-27</td>
+                                        <td class="px-6 py-4">
+                                            <button onclick="confirmPayment(this)" class="bg-green-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-green-600 transition-colors">
+                                                <i class="fas fa-check mr-1"></i>තහවුරු කරන්න
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Results Section -->
+                <section id="results-section" class="hidden space-y-6">
+                    <div class="bg-white rounded-xl p-8 shadow-sm border border-gray-100 text-center">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
+                            <i class="fas fa-chart-bar text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">ප්‍රතිඵල කළමනාකරණය</h3>
+                        <p class="text-gray-500 mb-4">මෙම කාර්යය ඉදිරියේදී එකතු කරනු ලැබේ</p>
+                        <button class="btn-primary text-white px-6 py-2 rounded-lg">නිවේදනයක් ලබා ගන්න</button>
+                    </div>
+                </section>
+                
+                <!-- Settings Section -->
+                <section id="settings-section" class="hidden space-y-6">
+                    <div class="bg-white rounded-xl p-8 shadow-sm border border-gray-100 text-center">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
+                            <i class="fas fa-cog text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">සැකසුම්</h3>
+                        <p class="text-gray-500 mb-4">මෙම කාර්යය ඉදිරියේදී එකතු කරනු ලැබේ</p>
+                        <button class="btn-primary text-white px-6 py-2 rounded-lg">නිවේදනයක් ලබා ගන්න</button>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+    
+    <!-- Add Student Modal -->
+    <div id="add-student-modal" class="fixed inset-0 z-50 hidden">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal('add-student-modal')"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate__animated animate__zoomIn">
+                <div class="bg-gradient-brand p-6 text-white flex items-center justify-between">
+                    <h3 class="font-sinhala text-xl font-bold">නව සිසුවෙක් එකතු කරන්න</h3>
+                    <button onclick="closeModal('add-student-modal')" class="text-white/80 hover:text-white">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <form class="p-6 space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">සම්පූර්ණ නම</label>
+                        <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-brand-red focus:ring-2 focus:ring-red-100" placeholder="සිසුවාගේ නම">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">දුරකථන අංකය</label>
+                        <input type="tel" class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-brand-red focus:ring-2 focus:ring-red-100" placeholder="077 123 4567">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">ඊමේල්</label>
+                        <input type="email" class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-brand-red focus:ring-2 focus:ring-red-100" placeholder="example@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">ශ්‍රේණිය</label>
+                        <select class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-brand-red focus:ring-2 focus:ring-red-100">
+                            <option>6 ශ්‍රේණිය</option>
+                            <option>7 ශ්‍රේණිය</option>
+                            <option>8 ශ්‍රේණිය</option>
+                            <option>9 ශ්‍රේණිය</option>
+                            <option>10 ශ්‍රේණිය</option>
+                            <option>11 ශ්‍රේණිය</option>
+                        </select>
+                    </div>
+                    <div class="flex gap-3 pt-4">
+                        <button type="button" onclick="closeModal('add-student-modal')" class="flex-1 px-4 py-3 border border-gray-200 rounded-xl text-gray-700 hover:bg-gray-50 transition-colors">
+                            අවලංගු කරන්න
+                        </button>
+                        <button type="submit" onclick="event.preventDefault(); closeModal('add-student-modal'); showToast('සිසුවා එකතු කරන ලදී!');" class="flex-1 btn-primary text-white px-4 py-3 rounded-xl font-medium">
+                            එකතු කරන්න
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Lesson Modal -->
+    <div id="add-lesson-modal" class="fixed inset-0 z-50 hidden">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal('add-lesson-modal')"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate__animated animate__zoomIn">
+                <div class="bg-gradient-brand p-6 text-white flex items-center justify-between">
+                    <h3 class="font-sinhala text-xl font-bold">නව පාඩමක් එකතු කරන්න</h3>
+                    <button onclick="closeModal('add-lesson-modal')" class="text-white/80 hover:text-white">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <form class="p-6 space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">පාඩමේ නම</label>
+                        <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-brand-red focus:ring-2 focus:ring-red-100" placeholder="පාඩමේ නම">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">ශ්‍රේණිය</label>
+                        <select class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-brand-red focus:ring-2 focus:ring-red-100">
+                            <option>6 ශ්‍රේණිය</option>
+                            <option>7 ශ්‍රේණිය</option>
+                            <option>8 ශ්‍රේණිය</option>
+                            <option>9 ශ්‍රේණිය</option>
+                            <option>10 ශ්‍රේණිය</option>
+                            <option>11 ශ්‍රේණිය</option>
+                            <option>සංශෝධන</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">වීඩියෝ උඩුගත කිරීම</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-brand-red transition-colors cursor-pointer">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                            <p class="text-gray-500">වීඩියෝ උඩුගත කිරීමට ක්ලික් කරන්න</p>
+                            <p class="text-gray-400 text-sm">හෝ ඇද දමන්න</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 pt-4">
+                        <button type="button" onclick="closeModal('add-lesson-modal')" class="flex-1 px-4 py-3 border border-gray-200 rounded-xl text-gray-700 hover:bg-gray-50 transition-colors">
+                            අවලංගු කරන්න
+                        </button>
+                        <button type="submit" onclick="event.preventDefault(); closeModal('add-lesson-modal'); showToast('පාඩම එකතු කරන ලදී!');" class="flex-1 btn-primary text-white px-4 py-3 rounded-xl font-medium">
+                            එකතු කරන්න
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-8 right-8 bg-gray-900 text-white px-6 py-4 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <i class="fas fa-check-circle text-green-400 text-xl"></i>
+        <span id="toast-message">Success!</span>
+    </div>
+    
+    <script>
+        // Toggle Sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+        }
+        
+        // Show Section
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = ['dashboard', 'students', 'lessons', 'payments', 'results', 'settings'];
+            sections.forEach(s => {
+                const section = document.getElementById(s + '-section');
+                const link = document.querySelector(`a[href="#${s}"]`);
+                if (section) section.classList.add('hidden');
+                if (link) link.classList.remove('active');
+            });
+            
+            // Show selected section
+            const selectedSection = document.getElementById(sectionName + '-section');
+            const selectedLink = document.querySelector(`a[href="#${sectionName}"]`);
+            if (selectedSection) selectedSection.classList.remove('hidden');
+            if (selectedLink) selectedLink.classList.add('active');
+            
+            // Update page title
+            const titles = {
+                'dashboard': 'Dashboard',
+                'students': 'සිසුන් කළමනාකරණය',
+                'lessons': 'පාඩම් කළමනාකරණය',
+                'payments': 'ගෙවීම් තහවුරු කිරීම්',
+                'results': 'ප්‍රතිඵල කළමනාකරණය',
+                'settings': 'සැකසුම්'
+            };
+            document.getElementById('page-title').textContent = titles[sectionName] || 'Dashboard';
+            
+            // Close mobile sidebar
+            if (window.innerWidth < 1024) {
+                toggleSidebar();
+            }
+        }
+        
+        // Modal Functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+        
+        // Confirm Payment
+        function confirmPayment(btn) {
+            btn.innerHTML = '<i class="fas fa-check mr-1"></i>තහවුරු කරන ලදී';
+            btn.classList.remove('bg-green-500', 'hover:bg-green-600');
+            btn.classList.add('bg-gray-400');
+            btn.disabled = true;
+            showToast('ගෙවීම තහවුරු කරන ලදී!');
+        }
+        
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal('add-student-modal');
+                closeModal('add-lesson-modal');
+            }
+        });
+    </script>
+</body>
+</html>
